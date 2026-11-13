@@ -1,5 +1,113 @@
 [
   {
+    "no_inscription": 26037918,
+    "slug": {
+      "fr": "maison-a-vendre-estrie/452-1-rue-duchesneau-granby-26037918",
+      "en": "house-for-sale-estrie/452-1-rue-duchesneau-granby-26037918"
+    },
+    "category_id": 1,
+    "category": {
+      "fr": "Résidentielle",
+      "en": "Residential"
+    },
+    "property_kind": {
+      "fr": "Maison de plain-pied",
+      "en": "Bungalow on one floor"
+    },
+    "address": {
+      "latitude": 45.38537395,
+      "longitude": -72.73203076,
+      "display": {
+        "fr": "452 - 1 Rue Duchesneau, Granby",
+        "en": "452 - 1 Rue Duchesneau, Granby"
+      },
+      "short_display": {
+        "fr": "452 - 1 Rue Duchesneau",
+        "en": "452 - 1 Rue Duchesneau"
+      },
+      "full_display": {
+        "fr": "452 - 1 Rue Duchesneau, Granby, J2G8H6",
+        "en": "452 - 1 Rue Duchesneau, Granby, J2G8H6"
+      }
+    },
+    "status": "open-house",
+    "next_open_house": {
+      "from": "2026-11-14T14:00:00-05:00",
+      "to": "2026-11-14T16:00:00-05:00",
+      "fr": "Visite libre demain",
+      "en": "Open House tomorrow"
+    },
+    "is_collection": false,
+    "is_commercial": false,
+    "is_rental": false,
+    "is_for_sale": true,
+    "is_new_build": null,
+    "price_sale": 674000,
+    "price_rental": null,
+    "flag_show_addresse": true,
+    "flag_show_map": true,
+    "display_price": {
+      "fr": "674 000$ +TPS/TVQ",
+      "en": "$674,000 +GST/QST"
+    },
+    "display_price_short": {
+      "is_for_sale": {
+        "fr": "674k$+tx",
+        "en": "$674k+tx"
+      },
+      "is_rental": {
+        "fr": null,
+        "en": null
+      }
+    },
+    "superficie_habitable": {
+      "fr": "123,38 m²",
+      "en": "123.38 m²"
+    },
+    "superficie_terrain": {
+      "unite": "MC",
+      "fr": "850 m²",
+      "en": "850 m²",
+      "tooltip_fr": "9 149,32 pi²",
+      "tooltip_en": "9,149.32 ft²"
+    },
+    "nb_of_rooms": 13,
+    "nb_of_bedrooms": 4,
+    "nb_of_bedrooms_above": 2,
+    "nb_of_bedrooms_basement": 2,
+    "nb_of_bathrooms": 2,
+    "nb_of_powder_rooms": 0,
+    "photos": [
+      {
+        "seq": 1,
+        "url": "0154/m26037918-pri01-01.jpg"
+      },
+      {
+        "seq": 2,
+        "url": "0154/m26037918-fac02-01.jpg"
+      },
+      {
+        "seq": 3,
+        "url": "0154/m26037918-fac03-01.jpg"
+      },
+      {
+        "seq": 4,
+        "url": "0154/m26037918-fac04-01.jpg"
+      },
+      {
+        "seq": 5,
+        "url": "0154/m26037918-far05-01.jpg"
+      },
+      {
+        "seq": 6,
+        "url": "0154/m26037918-far06-01.jpg"
+      }
+    ],
+    "nb_of_photos": 42,
+    "last_modified": "2026-11-12 23:35:04.657609-05",
+    "photo_last_modified": "2026-11-12 17:08:06-05"
+  },
+  {
     "no_inscription": 18560453,
     "slug": {
       "fr": "maison-a-vendre-montreal/31-av-broadview-pointe-claire-centre-est-18560453",
