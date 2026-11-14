@@ -30,13 +30,8 @@
         "en": "452 - 1 Rue Duchesneau, Granby, J2G8H6"
       }
     },
-    "status": "open-house",
-    "next_open_house": {
-      "from": "2026-11-14T14:00:00-05:00",
-      "to": "2026-11-14T16:00:00-05:00",
-      "fr": "Visite libre aujourd'hui",
-      "en": "Open House today"
-    },
+    "status": "new",
+    "next_open_house": null,
     "is_collection": false,
     "is_commercial": false,
     "is_rental": false,
@@ -104,7 +99,7 @@
       }
     ],
     "nb_of_photos": 42,
-    "last_modified": "2026-11-13 15:25:13.219744-05",
+    "last_modified": "2026-11-14 16:05:00-05",
     "photo_last_modified": "2026-11-12 17:08:06-05"
   }
 ]
