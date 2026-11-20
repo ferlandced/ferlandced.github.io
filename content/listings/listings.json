@@ -2,8 +2,8 @@
   {
     "no_inscription": 26037918,
     "slug": {
-      "fr": "maison-a-vendre-estrie/452-1-rue-duchesneau-granby-26037918",
-      "en": "house-for-sale-estrie/452-1-rue-duchesneau-granby-26037918"
+      "fr": "maison-a-vendre-estrie/452-rue-duchesneau-granby-26037918",
+      "en": "house-for-sale-estrie/452-rue-duchesneau-granby-26037918"
     },
     "category_id": 1,
     "category": {
@@ -18,16 +18,16 @@
       "latitude": 45.38537395,
       "longitude": -72.73203076,
       "display": {
-        "fr": "452 - 1 Rue Duchesneau, Granby",
-        "en": "452 - 1 Rue Duchesneau, Granby"
+        "fr": "452 Rue Duchesneau app. 1, Granby",
+        "en": "452 Rue Duchesneau app. 1, Granby"
       },
       "short_display": {
-        "fr": "452 - 1 Rue Duchesneau",
-        "en": "452 - 1 Rue Duchesneau"
+        "fr": "452 Rue Duchesneau app. 1",
+        "en": "452 Rue Duchesneau app. 1"
       },
       "full_display": {
-        "fr": "452 - 1 Rue Duchesneau, Granby, J2G8H6",
-        "en": "452 - 1 Rue Duchesneau, Granby, J2G8H6"
+        "fr": "452 Rue Duchesneau app. 1, Granby, J2G8H6",
+        "en": "452 Rue Duchesneau app. 1, Granby, J2G8H6"
       }
     },
     "status": "open-house",
@@ -104,7 +104,7 @@
       }
     ],
     "nb_of_photos": 42,
-    "last_modified": "2026-11-19 19:35:03.166982-05",
+    "last_modified": "2026-11-20 11:35:02.271396-05",
     "photo_last_modified": "2026-11-12 17:08:06-05"
   },
   {
