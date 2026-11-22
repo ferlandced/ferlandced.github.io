@@ -34,8 +34,8 @@
     "next_open_house": {
       "from": "2026-11-22T14:00:00-05:00",
       "to": "2026-11-22T16:00:00-05:00",
-      "fr": "Visite libre demain",
-      "en": "Open House tomorrow"
+      "fr": "Visite libre aujourd'hui",
+      "en": "Open House today"
     },
     "is_collection": false,
     "is_commercial": false,
