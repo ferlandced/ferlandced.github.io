@@ -1,5 +1,108 @@
 [
   {
+    "no_inscription": 21031739,
+    "slug": {
+      "fr": "maison-a-vendre-estrie/774-rue-scott-granby-21031739",
+      "en": "house-for-sale-estrie/774-rue-scott-granby-21031739"
+    },
+    "category_id": 1,
+    "category": {
+      "fr": "Résidentielle",
+      "en": "Residential"
+    },
+    "property_kind": {
+      "fr": "Maison de plain-pied",
+      "en": "Bungalow on one floor"
+    },
+    "address": {
+      "latitude": 45.348828,
+      "longitude": -72.726161,
+      "display": {
+        "fr": "774 Rue Scott, Granby",
+        "en": "774 Rue Scott, Granby"
+      },
+      "short_display": {
+        "fr": "774 Rue Scott",
+        "en": "774 Rue Scott"
+      },
+      "full_display": {
+        "fr": "774 Rue Scott, Granby, J2H0L1",
+        "en": "774 Rue Scott, Granby, J2H0L1"
+      }
+    },
+    "status": "new",
+    "next_open_house": null,
+    "is_collection": false,
+    "is_commercial": false,
+    "is_rental": false,
+    "is_for_sale": true,
+    "is_new_build": null,
+    "price_sale": 999000,
+    "price_rental": null,
+    "flag_show_addresse": true,
+    "flag_show_map": true,
+    "display_price": {
+      "fr": "999 000$",
+      "en": "$999,000"
+    },
+    "display_price_short": {
+      "is_for_sale": {
+        "fr": "999k$",
+        "en": "$999k"
+      },
+      "is_rental": {
+        "fr": null,
+        "en": null
+      }
+    },
+    "superficie_habitable": {
+      "fr": "220,74 m²",
+      "en": "220.74 m²"
+    },
+    "superficie_terrain": {
+      "unite": "MC",
+      "fr": "10 189 m²",
+      "en": "10,189 m²",
+      "tooltip_fr": "109 673,48 pi²",
+      "tooltip_en": "109,673.48 ft²"
+    },
+    "nb_of_rooms": 13,
+    "nb_of_bedrooms": 3,
+    "nb_of_bedrooms_above": 2,
+    "nb_of_bedrooms_basement": 1,
+    "nb_of_bathrooms": 2,
+    "nb_of_powder_rooms": 0,
+    "photos": [
+      {
+        "seq": 1,
+        "url": "0070/m21031739-pri01-01.jpg"
+      },
+      {
+        "seq": 2,
+        "url": "0070/m21031739-fac02-01.jpg"
+      },
+      {
+        "seq": 3,
+        "url": "0070/m21031739-vue03-01.jpg"
+      },
+      {
+        "seq": 4,
+        "url": "0070/m21031739-vue04-01.jpg"
+      },
+      {
+        "seq": 5,
+        "url": "0070/m21031739-vue05-01.jpg"
+      },
+      {
+        "seq": 6,
+        "url": "0070/m21031739-fac06-01.jpg"
+      }
+    ],
+    "nb_of_photos": 55,
+    "last_modified": "2026-11-25 19:38:06.097338-05",
+    "photo_last_modified": "2026-11-25 11:29:11-05"
+  },
+  {
     "no_inscription": 26037918,
     "slug": {
       "fr": "maison-a-vendre-estrie/452-rue-duchesneau-granby-26037918",
