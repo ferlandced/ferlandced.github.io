@@ -976,10 +976,6 @@ body.home .site-header:not([data-past-hero]) .brand__logo--light {
   margin: 0 0 clamp(16px, 3svh, 32px);
 }
 
-.about__actions {
-  margin: 0;
-}
-
 .about__contact {
   list-style: none;
   padding: 0;

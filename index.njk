@@ -65,10 +65,9 @@ translated: true
                  (phones). Invisible on desktop while the pinned copy stands in for it. #}
               {% if photo %}<div class="about__media"><div class="about__card agent-photos{% if paramedicPhoto %} agent-photos--swap{% endif %}" aria-hidden="true"{% if home.about.phoneBackdrop %} style="--backdrop: url('{{ home.about.phoneBackdrop | url }}')"{% endif %}>{{ agentPhotos(photo, paramedicPhoto, false) }}</div></div>{% endif %}
               <div class="about__stack">
-                {% for part in [home.about.storyPart1, home.about.storyPart2] %}{% if part %}
-                <div class="about__step" data-story-part="{{ loop.index }}"><p class="about__line">{{ part }}</p></div>
-                {%- endif %}{% endfor %}
-                <div class="about__step" data-story-part="3"><p class="about__actions"><a class="link-accent" href="{{ site.pages.about[lang] }}">{{ home.about.storyLink }}</a></p></div>
+                {% for part in [home.about.storyPart1, home.about.storyPart2] %}{% set partNumber = loop.index %}{% for paragraph in part | paragraphs %}
+                <div class="about__step" data-story-part="{{ partNumber }}"><p class="about__line">{{ paragraph | inlineMarkup | safe }}</p></div>
+                {%- endfor %}{% endfor %}
                 <div class="about__step" data-story-part="3"><ul class="about__contact">
                   {% if agent.phone %}<li>{{ home.about.cellLabel }} <a href="tel:+1{{ agent.phone | replace(' ', '') }}">{{ agent.phone }}</a></li>{% endif %}
                   {% if agent.email %}<li><a href="mailto:{{ agent.email }}">{{ agent.email }}</a></li>{% endif %}

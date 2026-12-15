@@ -126,6 +126,13 @@ export default function (eleventyConfig: UserConfig) {
       .replaceAll(/_(.+?)_/gs, '<span class="text-light">$1</span>')
       .replaceAll(/\s*\r?\n\s*/g, " <br>"),
   );
+  // A CMS text split at its empty lines, one string per paragraph
+  eleventyConfig.addFilter("paragraphs", (text: string | null | undefined) =>
+    (text ?? "")
+      .split(/\r?\n\s*\r?\n/)
+      .map((paragraph) => paragraph.trim())
+      .filter(Boolean),
+  );
   // A CMS sentence with one [link]: escapes the text, then the words in brackets link to url.
   eleventyConfig.addFilter("bracketLink", (text: string | null | undefined, url: string) =>
     (text ?? "")

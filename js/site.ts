@@ -99,9 +99,9 @@ if (hasScrollEffects) {
   const title = steps.find((step) => !step.dataset.storyPart);
   const stepsOfPart = (part: number) =>
     steps.filter((step) => step.dataset.storyPart === String(part));
-  const [firstText] = stepsOfPart(1);
-  const [secondText] = stepsOfPart(2);
-  const [link, contact] = stepsOfPart(3);
+  // Each text part is one step per paragraph
+  const textParts = [stepsOfPart(1), stepsOfPart(2)];
+  const [contact] = stepsOfPart(3);
 
   const onScreen = () => {
     const bounds = about.getBoundingClientRect();
@@ -171,9 +171,10 @@ if (hasScrollEffects) {
 
   // Screens 600px tall or more. Positions are in steps of scroll from where About pins (0) to
   // where it moves on (4); one step is a quarter of About's runway (css/site.css, About story).
-  // The title comes in as About settles, each paragraph over most of its step, then, after a pause
-  // to read, the link and the contact. Each part's photo change starts as its text starts to show
-  // (on phones, once its first line is in), so the photo matches what is being read.
+  // The title comes in as About settles, each part over most of its step, its paragraphs one after
+  // the other, then, after a pause to read, the contact. Each part's photo change
+  // starts as its text starts to show (on phones, once its first line is in), so the photo matches
+  // what is being read.
   const followScroll = (growsLineByLine: boolean, want: (index: number) => void) => {
     const FIRST = -0.5;
     const LAST = 4;
@@ -195,30 +196,42 @@ if (hasScrollEffects) {
       story.fromTo(step, start, { ...end, duration: to - from }, from - FIRST);
     };
     comeIn(title, -0.5, 0, false);
-    const parts = [
-      { step: firstText, from: 0, to: 0.8 },
-      { step: secondText, from: 1, to: 1.8 },
+    const partSteps = [
+      { from: 0, to: 0.8 },
+      { from: 1, to: 1.8 },
     ];
-    for (const { step, from, to } of parts) {
+    const paragraphs = textParts.flatMap((partParagraphs, index) => {
+      const { from, to } = partSteps[index] ?? { from: 0, to: 0 };
+      const share = (to - from) / partParagraphs.length;
+      return partParagraphs.map((step, order) => ({
+        step,
+        from: from + order * share,
+        to: from + (order + 1) * share,
+      }));
+    });
+    for (const { step, from, to } of paragraphs) {
       comeIn(step, from, to);
     }
-    comeIn(link, 2.4, 2.7);
-    comeIn(contact, 2.7, 3);
+    // A part starts with its first paragraph
+    const parts = textParts.flatMap(
+      ([first]) => paragraphs.find((paragraph) => paragraph.step === first) ?? [],
+    );
+    comeIn(contact, 2.4, 2.7);
     story.set({}, {}, LAST - FIRST);
 
     // On phones a part's first line is in once that share of its full height shows
     const firstLineShares = new Map<HTMLElement, number>();
     const measureFirstLines = () => {
       for (const { step } of parts) {
-        const text = step?.firstElementChild;
-        if (step && text instanceof HTMLElement) {
+        const text = step.firstElementChild;
+        if (text instanceof HTMLElement) {
           const lineHeight = Number.parseFloat(getComputedStyle(text).lineHeight);
           firstLineShares.set(step, Math.min(1, lineHeight / Math.max(1, text.offsetHeight)));
         }
       }
     };
     const firstLineIn = ({ step, from, to }: (typeof parts)[number]) =>
-      growsLineByLine && step ? from + (firstLineShares.get(step) ?? 1) * (to - from) : from;
+      growsLineByLine ? from + (firstLineShares.get(step) ?? 1) * (to - from) : from;
 
     ScrollTrigger.create({
       trigger: about,
@@ -233,7 +246,7 @@ if (hasScrollEffects) {
         for (const { step, to } of growing) {
           step.toggleAttribute("data-story-shown", position >= to);
         }
-        want(parts.filter((part) => part.step && position >= firstLineIn(part)).length);
+        want(parts.filter((part) => position >= firstLineIn(part)).length);
       },
     });
   };
@@ -247,15 +260,22 @@ if (hasScrollEffects) {
         story.fromTo(step, { opacity: 0, y: rises ? 30 : 0 }, { opacity: 1, y: 0 }, at);
       }
     };
-    const secondAt = FIRST_PART_DELAY_S + PHOTO_CHANGE_S + PARAMEDIC_HELD_S;
-    const lastAt = secondAt + PHOTO_CHANGE_S + STEP_S;
+    const [firstParagraphs = [], secondParagraphs = []] = textParts;
+    const secondAt =
+      FIRST_PART_DELAY_S +
+      Math.max(PHOTO_CHANGE_S + PARAMEDIC_HELD_S, firstParagraphs.length * STEP_S);
+    const lastAt = secondAt + PHOTO_CHANGE_S + secondParagraphs.length * STEP_S;
+    const comeInOneByOne = (partParagraphs: HTMLElement[], at: number) => {
+      partParagraphs.forEach((step, order) => {
+        comeIn(step, at + order * STEP_S);
+      });
+    };
     comeIn(title, 0, false);
     story.call(want, [1], FIRST_PART_DELAY_S);
-    comeIn(firstText, FIRST_PART_DELAY_S);
+    comeInOneByOne(firstParagraphs, FIRST_PART_DELAY_S);
     story.call(want, [2], secondAt);
-    comeIn(secondText, secondAt);
-    comeIn(link, lastAt);
-    comeIn(contact, lastAt + STEP_S);
+    comeInOneByOne(secondParagraphs, secondAt);
+    comeIn(contact, lastAt);
     story.call(() => {
       stage.dataset.story = "done";
     });

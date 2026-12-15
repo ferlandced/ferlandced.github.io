@@ -7,6 +7,13 @@ import { site, agent, listings, copyFor, url, languages, pageUrl, textAt } from 
 
 type Box = NonNullable<Awaited<ReturnType<Locator["boundingBox"]>>>;
 
+/** A CMS story text split at its empty lines: one block on the page per paragraph. */
+const paragraphsOf = (text: string) =>
+  text
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+
 /** Scrolls instantly and waits two frames, so scroll-driven styles have updated. */
 const scrollToY = (page: Page, y: number) =>
   page.evaluate(
@@ -165,14 +172,27 @@ for (const lang of languages) {
       }
     });
 
-    test("About tells the story in two parts, in reading order, and links to the story page", async ({
+    test("About tells the story in two parts, one block per paragraph, in reading order", async ({
       page,
     }) => {
       const about = copyFor(lang).home.about;
-      await expect(page.locator(".about__line")).toHaveText([about.storyPart1, about.storyPart2]);
-      await expect(page.locator(`.about a[href="${url(site.pages.about[lang])}"]`)).toHaveText(
-        about.storyLink,
-      );
+      const parts = [about.storyPart1, about.storyPart2];
+      const plain = (text: string) =>
+        text
+          .replaceAll("**", "")
+          .replaceAll("_", "")
+          .replaceAll(/\s*\n\s*/g, " ");
+      for (const [index, part] of parts.entries()) {
+        const lines = page.locator(`[data-story-part="${index + 1}"] .about__line`);
+        const paragraphs = paragraphsOf(part);
+        await expect(lines).toHaveText(paragraphs.map(plain));
+        // A single new line in the CMS text is a line break on the page
+        for (const [order, paragraph] of paragraphs.entries()) {
+          await expect(lines.nth(order).locator("br")).toHaveCount(
+            paragraph.split("\n").length - 1,
+          );
+        }
+      }
     });
 
     test("sections in order: hero, About, services, properties; services has no visible title", async ({
@@ -964,11 +984,12 @@ test.describe("About story: the text follows the scroll, the photo changes on it
     isMobile,
   }) => {
     const title = page.locator(".about__title");
-    const steps = storySteps(page);
-    const [firstText, secondText, link, contact] = [0, 1, 2, 3].map((index) => steps.nth(index));
-    if (!firstText || !secondText || !link || !contact) {
-      throw new Error("About has four blocks of text");
-    }
+    const firstText = page.locator('[data-story-part="1"]').first();
+    const secondPart = page.locator('[data-story-part="2"]');
+    const contact = contactStep(page);
+    const secondCount = paragraphsOf(copyFor("fr").home.about.storyPart2).length;
+    // Part 2 takes steps 1 to 1.8, its paragraphs one after the other
+    const secondShare = 0.8 / secondCount;
 
     await scrollToStep(page, -1);
     expect(await shown(title), "the title waits for About to settle").toBe(0);
@@ -986,7 +1007,7 @@ test.describe("About story: the text follows the scroll, the photo changes on it
     const halfHeight = present(await firstText.boundingBox(), "part 1").height;
     await page.clock.runFor(5000);
     expect(await shown(firstText), "time alone does not move it").toBeCloseTo(0.5, 1);
-    expect(await shown(secondText), "part 2 waits for its step").toBe(0);
+    expect(await shown(secondPart.first()), "part 2 waits for its step").toBe(0);
 
     await scrollToStep(page, 0.9);
     expect(await shown(firstText)).toBe(1);
@@ -995,30 +1016,40 @@ test.describe("About story: the text follows the scroll, the photo changes on it
       expect(halfHeight / fullHeight, "it takes its height as it comes in").toBeCloseTo(0.5, 1);
     }
 
-    await scrollToStep(page, 1.4);
-    expect(await shown(secondText), "part 2, half way through its step").toBeCloseTo(0.5, 1);
-    expect(await shown(link)).toBe(0);
+    const secondParagraphs = await secondPart.all();
+    for (const [order, paragraph] of secondParagraphs.entries()) {
+      await scrollToStep(page, 1 + (order + 0.5) * secondShare);
+      expect(await shown(paragraph), `part 2, paragraph ${order + 1} half way in`).toBeCloseTo(
+        0.5,
+        1,
+      );
+      for (const before of secondParagraphs.slice(0, order)) {
+        expect(await shown(before), "the paragraphs before it are in").toBe(1);
+      }
+      for (const after of secondParagraphs.slice(order + 1)) {
+        expect(await shown(after), "the next paragraphs wait").toBe(0);
+      }
+    }
+    expect(await shown(contact)).toBe(0);
 
     await scrollToStep(page, 2.3);
-    expect(await shown(secondText)).toBe(1);
-    expect(await shown(link), "a pause to read part 2 before the link").toBe(0);
-    expect(await shown(contact)).toBe(0);
+    expect(await shown(secondPart.last())).toBe(1);
+    expect(await shown(contact), "a pause to read part 2 before the contact").toBe(0);
     await page.clock.runFor(5000);
-    expect(await shown(link), "time alone does not bring it").toBe(0);
+    expect(await shown(contact), "time alone does not bring it").toBe(0);
 
     await scrollToStep(page, 2.55);
-    expect(await shown(link), "the link, half way in").toBeCloseTo(0.5, 1);
-    expect(await shown(contact), "the contact after it").toBe(0);
+    expect(await shown(contact), "the contact, half way in").toBeCloseTo(0.5, 1);
 
     await scrollToStep(page, 3.1);
-    for (const step of [title, firstText, secondText, link, contact]) {
+    for (const step of await storySteps(page).all()) {
       await settled(step);
     }
     await noSideScroll(page);
 
     await scrollToStep(page, 0.4);
     expect(await shown(firstText), "scrolled back, part 1 half way again").toBeCloseTo(0.5, 1);
-    for (const step of [secondText, link, contact]) {
+    for (const step of [...secondParagraphs, contact]) {
       expect(await shown(step), "scrolled back, the later blocks go").toBe(0);
     }
   });
@@ -1232,8 +1263,7 @@ test.describe("About story: the text follows the scroll, the photo changes on it
   test("the text at AA over the picture at each step", async ({ page, isMobile }) => {
     test.skip(!isMobile, "phones: text over the photo");
     const picture = ".about__card";
-    const text =
-      ".about__stack :is(.about__line, .about__actions a, .about__contact li, .about__contact a)";
+    const text = ".about__stack :is(.about__line, .about__contact li, .about__contact a)";
 
     await scrollToStep(page, 0.9);
     await page.clock.runFor(PHOTO_CHANGE_MS);
@@ -1258,10 +1288,10 @@ test.describe("About story: the text follows the scroll, the photo changes on it
   test("a link reached with the keyboard shows even before its part of the story", async ({
     page,
   }) => {
-    const step = page.locator(".about__step", { has: page.locator(".about__actions") });
+    const step = contactStep(page);
     await scrollToStep(page, 0.4);
     expect(await opacity(step)).toBe(0);
-    await step.locator("a").focus();
+    await step.locator("a").first().focus();
     await expect(step).toHaveCSS("opacity", "1");
     await expect
       .poll(async () => (await step.boundingBox())?.height ?? 0, { message: "it takes its space" })
