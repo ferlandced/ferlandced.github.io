@@ -82,3 +82,16 @@ test.describe("screenshots", () => {
     await expect(page).toHaveScreenshot("contact.png");
   });
 });
+
+test("a content page's text column is as wide on desktop as on a tablet", async ({ page }) => {
+  const textWidth = () =>
+    page.locator("main.page-content").evaluate((element) => {
+      const style = getComputedStyle(element);
+      const padding = Number.parseFloat(style.paddingLeft) + Number.parseFloat(style.paddingRight);
+      return element.getBoundingClientRect().width - padding;
+    });
+  await page.goto(pageUrl("buy", "fr").slice(1));
+  const desktop = await textWidth();
+  await page.setViewportSize({ width: 820, height: 1180 });
+  expect(await textWidth()).toBeCloseTo(desktop, 0);
+});

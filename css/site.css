@@ -1512,7 +1512,7 @@ body.home .site-header:not([data-past-hero]) .brand__logo--light {
    Content pages (About, services, legal): one readable column.
    ========================================================================== */
 .page-content {
-  max-width: 72ch;
+  max-width: calc(72ch + 2 * var(--page-margin));
   padding-block: clamp(32px, 6vw, 72px);
 }
 
