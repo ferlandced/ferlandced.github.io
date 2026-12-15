@@ -289,7 +289,7 @@ for (const lang of languages) {
           `^${copyFor(lang).properties.cards.moreInfo}.*${item.property_kind[lang]}.*${item.no_inscription}`,
         ),
       );
-      await card.scrollIntoViewIfNeeded();
+      await more.scrollIntoViewIfNeeded();
       await expect(card).toHaveCSS("opacity", "1");
       const onButton = await more.evaluate((element) => {
         const rect = element.getBoundingClientRect();
