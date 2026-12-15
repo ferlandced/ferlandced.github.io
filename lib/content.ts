@@ -38,6 +38,8 @@ export interface ContentPage {
   reviewPending?: boolean;
   draftBanner?: { title: Translated; text: Translated };
   updatedLabel?: Translated;
+  /** A closing line and a button to one of the site's pages (a key of site.pages). */
+  cta?: { text: Translated; label: Translated; page: keyof Site["pages"] };
 }
 
 /** A content tree with { fr, en } pairs at its texts; this is the same tree with one language picked. */

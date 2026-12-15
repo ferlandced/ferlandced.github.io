@@ -1534,6 +1534,10 @@ body.home .site-header:not([data-past-hero]) .brand__logo--light {
   margin-top: 6px;
 }
 
+.page-content__cta {
+  margin-top: var(--space-12);
+}
+
 .page-content__updated {
   color: var(--brand-muted);
 }

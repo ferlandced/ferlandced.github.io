@@ -25,5 +25,11 @@ const eleventyComputed = {
   <h1>{{ d.title[lang] }}</h1>
   {% if d.updated and d.updated[lang] %}<p class="page-content__updated">{{ d.updatedLabel[lang] }} {{ d.updated[lang] }}</p>{% endif %}
   {{ d.body[lang] | renderContent("md") | safe }}
+  {% if d.cta %}
+  <div class="page-content__cta">
+    <p>{{ d.cta.text[lang] }}</p>
+    <a class="btn btn--cta" href="{{ site.pages[d.cta.page][lang] }}">{{ d.cta.label[lang] }}</a>
+  </div>
+  {% endif %}
   {% if d.reviewPending %}{{ pendingBanner() }}{% endif %}
 </main>

@@ -1,7 +1,7 @@
 // Content pages (About, services, legal), edited in the CMS as content/pages/<key>.json:
 // title and text in the page's language, and the review banner on legal drafts.
 import { test, expect, present } from "./support/fixtures.ts";
-import { pages, content, type SitePage } from "./support/site.ts";
+import { pages, content, site, url, type SitePage } from "./support/site.ts";
 
 const contentPages = pages.filter(
   (candidate): candidate is SitePage & { contentKey: string } => candidate.contentKey !== undefined,
@@ -24,6 +24,19 @@ for (const sitePage of contentPages) {
     test(`${sitePage.name}: the Markdown body, from its first heading`, async ({ page }) => {
       await page.goto(sitePage.path);
       await expect(page.locator("main h2").first()).toHaveText(firstHeading);
+    });
+  }
+
+  if (pageContent.cta) {
+    const { cta } = pageContent;
+
+    test(`${sitePage.name}: a closing line and a button to its page`, async ({ page }) => {
+      const target = site.pages[cta.page][sitePage.lang];
+      await page.goto(sitePage.path);
+      const block = page.locator(".page-content__cta");
+      await expect(block.locator("p")).toHaveText(cta.text[sitePage.lang]);
+      const button = block.getByRole("link", { name: cta.label[sitePage.lang] });
+      await expect(button).toHaveAttribute("href", url(target));
     });
   }
 
