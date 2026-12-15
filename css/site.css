@@ -721,7 +721,7 @@ body.home .site-header:not([data-past-hero]) .brand__logo--light {
   --photo-width: calc(var(--photo-height) * 0.7513);
 
   /* agent's left edge */
-  --photo-x: calc(50vw - var(--photo-width) - clamp(24px, 6vw, 120px) - var(--safe-right));
+  --photo-x: calc(50vw - var(--photo-width) - var(--space-6) - var(--safe-right));
 
   /* hero photo top: cropped at the bottom when taller */
   --agent-top: max(0px, var(--hero-height) - var(--photo-height));
