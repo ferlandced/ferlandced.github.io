@@ -19,7 +19,8 @@
   /* Where the content starts, from the edge of a full-width box (resolved where it is used) */
   --content-edge: max(var(--page-margin), (100% - var(--container-max)) / 2 + var(--page-margin));
   --header-height: 64px;
-  --logo-height: 60px; /* rendered height of the logo file (its canvas has built-in clear space) */
+  --logo-height: 44px; /* with its clear space, the logo fills the 64px header */
+  --logo-clear-space: calc(var(--logo-height) * 0.227);
 
   /* Slash Design: fixed angle */
   --slash-angle: 27.5deg;
@@ -33,7 +34,7 @@
   :root {
     --page-margin: clamp(var(--space-6), 23.077vw - 212.3px, var(--layout-margin));
     --header-height: 96px;
-    --logo-height: 72px;
+    --logo-height: 64px;
   }
 }
 
@@ -306,35 +307,21 @@ body.home
   pointer-events: auto;
 }
 
-/* Office logo, stacked: REMAX logo with the office name underneath, left-aligned with the R.
-   Measurements are fractions of --logo-height, the rendered height of the 2:1 logo canvas:
-   the R starts at .24, the REMAX capitals are .40 tall.
-   The gap under REMAX keeps the manual's clear space (half the X height, .20). */
+/* Office logo (REMAX with the office name underneath), its R on the content's left edge.
+   The R starts at .305 of --logo-height. The file has no clear space: the margin adds the
+   manual's, half the height of the REMAX capitals (.453). */
 .brand {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
+  align-items: center;
   height: 100%;
-  margin-left: calc(var(--logo-height) * -0.24);
-  text-decoration: none;
-  color: var(--color-black);
-  translate: 0 calc(var(--logo-height) * -0.1);
+  margin-left: calc(var(--logo-height) * -0.305 - var(--logo-clear-space));
 }
 
 .brand__logo {
+  margin: var(--logo-clear-space);
   height: var(--logo-height);
   width: auto;
   max-width: none;
-}
-
-/* Cap height about 60% of the REMAX capitals (manual: 50-100%) */
-.brand__office {
-  margin: calc(var(--logo-height) * -0.12) 0 0 calc(var(--logo-height) * 0.24);
-  font-weight: var(--font-medium);
-  font-size: calc(var(--logo-height) * 0.34);
-  line-height: 1;
-  white-space: nowrap;
 }
 
 .site-nav {
@@ -692,10 +679,6 @@ body.home .site-header[data-past-hero] {
   background: var(--brand-surface);
 }
 
-body.home .site-header:not([data-past-hero]) .brand {
-  color: var(--color-cream);
-}
-
 body.home .site-header:not([data-past-hero]) .brand__logo {
   display: none;
 }
@@ -735,7 +718,7 @@ body.home .site-header:not([data-past-hero]) .brand__logo--light {
   --photo-height: calc(var(--hero-height) * 0.85);
 
   /* portrait cut-out; other ratios are contained */
-  --photo-width: calc(var(--photo-height) * 0.5623);
+  --photo-width: calc(var(--photo-height) * 0.7513);
 
   /* agent's left edge */
   --photo-x: calc(50vw - var(--photo-width) - clamp(24px, 6vw, 120px) - var(--safe-right));

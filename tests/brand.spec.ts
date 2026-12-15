@@ -26,13 +26,13 @@ for (const sitePage of pages) {
   });
 }
 
-test("office name is shown in the header next to the REMAX logo", async ({ page }) => {
+test("the header shows the office logo, named after the office", async ({ page }) => {
   await page.goto("fr/");
   await expect(page.locator(".site-header .brand")).toHaveAttribute(
     "aria-label",
     new RegExp(site.office.name),
   );
-  await expect(page.locator(".brand__office")).toHaveText(site.office.nameSuffix);
+  await expect(page.locator(".brand__logo:visible")).toHaveCount(1);
 });
 
 test("every French page has an English equivalent and the reverse", () => {

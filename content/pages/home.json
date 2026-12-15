@@ -1,6 +1,6 @@
 {
   "hero": {
-    "photo": "/images/cedrik.webp",
+    "photo": "/images/cedrik-2.webp",
     "photoAlt": "Cedrik Ferland",
     "signature": "/images/signature.svg",
     "background": "/images/pannorama.webp",
@@ -35,7 +35,7 @@
       "fr": "Cellulaire",
       "en": "Cell"
     },
-    "paramedicPhoto": "/images/cedrik-paramedic.webp",
+    "paramedicPhoto": "/images/cedrik-2-paramedic.webp",
     "phoneBackdrop": ""
   },
   "services": {

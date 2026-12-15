@@ -494,6 +494,35 @@ test.describe("animations", () => {
     await expect(link.locator("..")).toHaveCSS("opacity", "1");
   });
 
+  test("a service's picture and text follow the scroll, forwards only; time alone does not bring them in", async ({
+    page,
+  }) => {
+    await pauseClock(page);
+    await page.goto("fr/");
+    const block = page.locator(".service--search");
+    const media = block.locator(".service__media");
+    const text = block.locator(".service__text");
+    const links = text.locator(".service__links");
+    const pageBox = (locator: Locator) =>
+      locator.evaluate((element) => {
+        const box = element.getBoundingClientRect();
+        return { top: box.top + scrollY, bottom: box.bottom + scrollY };
+      });
+    const blockTop = (await pageBox(block)).top;
+    const textBottom = (await pageBox(text)).bottom;
+    const screenHeight = page.viewportSize()?.height ?? 0;
+    await scrollOnClock(page, blockTop - screenHeight * 0.75, 3000);
+    expect((await opacitiesOf(media))[0], "picture only started").toBeLessThan(1);
+    expect((await opacitiesOf(links))[0], "text not in yet").toBeLessThan(1);
+    await scrollOnClock(page, textBottom - screenHeight * 0.5, 1000);
+    await expect(media).toHaveCSS("opacity", "1");
+    await expect(links).toHaveCSS("opacity", "1");
+    await scrollOnClock(page, 0, 1000);
+    await expect(media).toHaveCSS("opacity", "1");
+    await expect(text.locator(".service__title")).toHaveCSS("opacity", "1");
+    await expect(links).toHaveCSS("opacity", "1");
+  });
+
   test("reordered sections still play their own reveals", async ({ page }) => {
     await page.route("**/ced/fr/", async (route) => {
       const response = await route.fetch();

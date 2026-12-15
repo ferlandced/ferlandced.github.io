@@ -338,9 +338,16 @@ if (hasScrollEffects) {
       });
   };
 
+  // Follows the scroll from the trigger's start to `end`, forwards only, `smoothing` seconds behind
+  interface ScrollLink {
+    end: string;
+    smoothing: number;
+  }
+
   // A section's reveal: `hidden` waits faded out (still read by screen readers) until `trigger`
-  // reaches `start`, then `build` plays it, once. A section already above the screen (opened at a
-  // later section) shows at once, as does one where the keyboard brings focus.
+  // reaches `start`, then `build` plays it, once: on its own clock, or with `scroll`, following the
+  // scroll. A section already above the screen (opened at a later section) shows at once, as does
+  // one where the keyboard brings focus.
   const revealOnce = (
     context: gsap.Context,
     section: HTMLElement,
@@ -349,11 +356,13 @@ if (hasScrollEffects) {
       start,
       hidden,
       build,
+      scroll,
     }: {
       trigger: Element;
       start: string;
       hidden: Element[];
       build: (timeline: gsap.core.Timeline) => void;
+      scroll?: ScrollLink;
     },
   ) => {
     if (revealed.has(section)) {
@@ -363,11 +372,11 @@ if (hasScrollEffects) {
     let timeline: gsap.core.Timeline | undefined;
     const play = () => {
       if (timeline) {
-        return;
+        return timeline;
       }
       revealed.add(section);
       const played = context.add(() => {
-        const steps = gsap.timeline();
+        const steps = gsap.timeline({ paused: Boolean(scroll) });
         build(steps);
         return steps;
       });
@@ -375,15 +384,48 @@ if (hasScrollEffects) {
       if (section.getBoundingClientRect().bottom < 0) {
         played.progress(1);
       }
+      return played;
     };
-    ScrollTrigger.create({ trigger, start, once: true, onEnter: play });
     const showAtOnce = () => {
-      play();
-      timeline?.progress(1);
+      const played = play();
+      gsap.killTweensOf(played);
+      played.progress(1);
     };
+    let reached = 0;
+    const follow = (progress: number) => {
+      const played = play();
+      if (!scroll || progress <= reached || played.progress() === 1) {
+        return;
+      }
+      reached = progress;
+      gsap.to(played, {
+        progress,
+        duration: scroll.smoothing,
+        ease: "power1.out",
+        overwrite: true,
+      });
+    };
+    ScrollTrigger.create({
+      trigger,
+      start,
+      once: true,
+      onEnter: play,
+      ...(scroll && {
+        end: scroll.end,
+        onUpdate: (self: ScrollTrigger) => {
+          follow(self.progress);
+        },
+        onLeave: () => {
+          follow(1);
+        },
+      }),
+    });
     section.addEventListener("focusin", showAtOnce);
     return () => {
       section.removeEventListener("focusin", showAtOnce);
+      if (timeline) {
+        gsap.killTweensOf(timeline);
+      }
     };
   };
 
@@ -427,30 +469,33 @@ if (hasScrollEffects) {
     );
   };
 
-  // Services: each block on its own, once its top reaches 70% of the screen. Desktop: the picture
-  // comes in from its outer side (looking from the left, selling from the right), then the text, line
-  // by line. Phones (Figma enter states 126:413, 126:415): the picture fades in at the centre, holds,
-  // then moves aside to rest at the screen edge (css/site.css), then the text comes in line by line.
+  // Services: each block on its own, its picture then its text following the scroll, so a fast
+  // scroll still shows them. Desktop: the picture comes in from its outer side (looking from the
+  // left, selling from the right). Phones (Figma enter states 126:413, 126:415): the picture fades in
+  // at the centre, holds, then moves aside to rest at the screen edge (css/site.css). The text comes
+  // in line by line. Durations are shares of each scroll range.
   const revealServices = () => {
     const blocks = [...document.querySelectorAll<HTMLElement>(".service")];
     if (!blocks.length) {
       return;
     }
     const CONFIG = {
-      start: "top 70%",
-      desktop: { mediaX: 80, mediaDuration: 0.9 },
-      phone: { scale: 0.92, enterDuration: 0.6, hold: 0.3, moveDuration: 0.9 },
+      picture: { start: "top 80%", end: "top 40%", smoothing: 0.4 },
+      desktop: { mediaX: 80, mediaDuration: 0.5 },
+      phone: { scale: 0.92, enterDuration: 0.35, hold: 0.15, moveDuration: 0.5 },
+      text: { start: "top 80%", end: "bottom 65%", smoothing: 0.4 },
       line: { x: 24, duration: 0.8, stagger: 0.08 },
       item: { duration: 0.6, stagger: 0.08 },
     };
 
     for (const block of blocks) {
       const media = block.querySelector<HTMLElement>(".service__media");
-      const lines = [...block.querySelectorAll<HTMLElement>(".service__title, .service__body")];
-      const items = [...block.querySelectorAll<HTMLElement>(".service__action, .service__links")];
-      if (!media) {
+      const text = block.querySelector<HTMLElement>(".service__text");
+      if (!media || !text) {
         continue;
       }
+      const lines = [...text.querySelectorAll<HTMLElement>(".service__title, .service__body")];
+      const items = [...text.querySelectorAll<HTMLElement>(".service__action, .service__links")];
       // The picture's side: -1 left (looking for a property), 1 right (sell); the text comes in from that side
       const side = block.classList.contains("service--sell") ? 1 : -1;
       const fromCentre = () => block.clientWidth / 2 - (media.offsetLeft + media.offsetWidth / 2);
@@ -462,10 +507,11 @@ if (hasScrollEffects) {
           if (!motion) {
             return;
           }
-          return revealOnce(context, block, {
+          const removePicture = revealOnce(context, block, {
             trigger: block,
-            start: CONFIG.start,
-            hidden: [media, ...lines, ...items],
+            start: CONFIG.picture.start,
+            hidden: [media],
+            scroll: CONFIG.picture,
             build: (timeline) => {
               if (desktop) {
                 timeline.fromTo(
@@ -473,20 +519,28 @@ if (hasScrollEffects) {
                   { x: side * CONFIG.desktop.mediaX, opacity: 0 },
                   { x: 0, opacity: 1, duration: CONFIG.desktop.mediaDuration },
                 );
-              } else {
-                timeline
-                  .fromTo(
-                    media,
-                    { x: fromCentre(), scale: CONFIG.phone.scale, opacity: 0 },
-                    { scale: 1, opacity: 1, duration: CONFIG.phone.enterDuration },
-                  )
-                  .to(media, {
-                    x: 0,
-                    duration: CONFIG.phone.moveDuration,
-                    ease: "power3.inOut",
-                    delay: CONFIG.phone.hold,
-                  });
+                return;
               }
+              timeline
+                .fromTo(
+                  media,
+                  { x: fromCentre(), scale: CONFIG.phone.scale, opacity: 0 },
+                  { scale: 1, opacity: 1, duration: CONFIG.phone.enterDuration },
+                )
+                .to(media, {
+                  x: 0,
+                  duration: CONFIG.phone.moveDuration,
+                  ease: "power3.inOut",
+                  delay: CONFIG.phone.hold,
+                });
+            },
+          });
+          const removeText = revealOnce(context, text, {
+            trigger: text,
+            start: CONFIG.text.start,
+            hidden: [...lines, ...items],
+            scroll: CONFIG.text,
+            build: (timeline) => {
               revealLines(timeline, lines, { ...CONFIG.line, x: side * CONFIG.line.x });
               timeline.fromTo(
                 items,
@@ -496,6 +550,10 @@ if (hasScrollEffects) {
               );
             },
           });
+          return () => {
+            removePicture?.();
+            removeText?.();
+          };
         },
         block,
       );

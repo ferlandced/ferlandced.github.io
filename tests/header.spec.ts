@@ -46,7 +46,7 @@ test("desktop shows the menu without a burger", async ({ page }, testInfo) => {
   await expect(page.locator(".lang-switch")).toBeVisible();
 });
 
-test("desktop logo: 72px, its R on the content's left edge, not clipped", async ({
+test("desktop logo: 64px, its R on the content's left edge, not clipped", async ({
   page,
 }, testInfo) => {
   test.skip(isPhone(testInfo), "desktop only");
@@ -57,7 +57,7 @@ test("desktop logo: 72px, its R on the content's left edge, not clipped", async 
       await page.locator(".brand__logo:visible").boundingBox(),
       "the logo's box",
     );
-    expect(logo.height).toBeCloseTo(72, 0);
+    expect(logo.height).toBeCloseTo(64, 0);
     const contentLeft = await page
       .locator("#services .container")
       .evaluate(
@@ -65,11 +65,10 @@ test("desktop logo: 72px, its R on the content's left edge, not clipped", async 
           element.getBoundingClientRect().left + parseFloat(getComputedStyle(element).paddingLeft),
       );
     expect(
-      Math.abs(logo.x + logo.height * 0.24 - contentLeft),
+      Math.abs(logo.x + logo.height * 0.305 - contentLeft),
       `at ${width}px`,
     ).toBeLessThanOrEqual(1);
     expect(logo.x).toBeGreaterThanOrEqual(0);
-    await expect(page.locator(".brand__office")).toHaveText(site.office.nameSuffix);
   }
 });
 

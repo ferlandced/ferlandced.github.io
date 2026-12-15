@@ -106,8 +106,11 @@ Where each colour may go:
 - Do not put REMAX logos into generative AI tools.
 - Office logo: full office name required, its height 50 to 100% of the REMAX
   capital height. No ® in office logos.
-- Header: the REMAX logo with the full office name. Dark logo by default; Cream
-  logo over the home page photo on phones.
+- Header: the office logo (REMAX with "Privilège" underneath,
+  `images/logo/`). Black by default; Cream over the home page photo on phones.
+  Its PNG has no built-in clear space: the CSS adds it as a margin. To keep
+  that space inside the 64px header, the logo is 44px tall on phones (64px on
+  desktop).
 - Agent personal mark (house + signature): not a REMAX mark. Must not contain
   "MAX", a slash, or the Balloon.
 - Favicon: the agent mark, Black on transparent (Cream when the browser is
@@ -187,9 +190,11 @@ Where each colour may go:
   move), staggered, no bounce.
 - Text comes in line by line: each line slides in and fades, inside its own
   mask (SplitText), then goes back to plain text.
-- Services: the picture comes in from its outer side, then the text. Phones:
-  the picture fades in at the centre, holds, then moves aside to rest at the
-  screen edge with 32px showing. Property cards come in one after the other.
+- Services: the picture, then the text, come in with the scroll, forwards
+  only, so a fast scroll still shows them. The picture comes in from its outer
+  side; on phones it fades in at the centre, holds, then moves aside to rest at
+  the screen edge with 32px showing. Property cards come in one after the
+  other.
 - The hero and About keep their story: on desktop the agent stays still while
   the hero scrolls up and About rises under him, the paramedic photo wipes in
   with the first part and the agent wipes back; the text follows the scroll.

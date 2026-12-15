@@ -30,7 +30,7 @@ translated: true
     <section class="hero" aria-labelledby="hero-name">
       {# The image uses the CMS description; empty keeps it silent #}
       <div class="hero__side">{% if home.hero.background %}<img src="{{ home.hero.background }}" alt="{{ home.hero.backgroundAlt }}" fetchpriority="high" decoding="async">{% endif %}</div>
-      {% if photo %}<div class="hero__figure"><img class="hero__photo" src="{{ photo }}" alt="{{ home.hero.photoAlt }}" width="650" height="1156" fetchpriority="high"></div>{% endif %}
+      {% if photo %}<div class="hero__figure"><img class="hero__photo" src="{{ photo }}" alt="{{ home.hero.photoAlt }}" width="1202" height="1600" fetchpriority="high"></div>{% endif %}
       <div class="hero__lockup">
         {% if home.hero.signature %}<img class="hero__signature" src="{{ home.hero.signature }}" alt="" width="143" height="140">{% endif %}
         <div class="hero__identity">
