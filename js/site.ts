@@ -680,7 +680,7 @@ if (hasScrollEffects) {
 
 // Form dialogs: a link with data-dialog="<id>" opens that <dialog> on the home page. Without JS
 // (or without <dialog> support) the link opens the form page. [data-close] links and the backdrop close it.
-// The form inside gets "wizard:open" with the link's data-intent (see js/forms.ts).
+// The form inside gets "wizard:open" (see js/forms.ts).
 (() => {
   document.querySelectorAll<HTMLAnchorElement>("a[data-dialog]").forEach((link) => {
     const dialog = document.getElementById(link.dataset.dialog ?? "");
@@ -691,11 +691,7 @@ if (hasScrollEffects) {
       event.preventDefault();
       link.closest("dialog")?.close();
       link.focus({ preventScroll: true }); // Safari does not focus links on click, and the dialog returns focus here
-      dialog
-        .querySelector("form[data-wizard]")
-        ?.dispatchEvent(
-          new CustomEvent("wizard:open", { detail: { intent: link.dataset.intent } }),
-        );
+      dialog.querySelector("form[data-wizard]")?.dispatchEvent(new Event("wizard:open"));
       dialog.showModal();
     });
   });

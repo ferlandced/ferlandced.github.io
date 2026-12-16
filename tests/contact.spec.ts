@@ -30,10 +30,7 @@ const expectOptions = async (area: Locator, lang: Lang) => {
   await expect(links).toHaveCount(site.contactOptions.length);
   for (const [index, option] of site.contactOptions.entries()) {
     await expect(links.nth(index)).toHaveText(textAt(copy, option.id));
-    await expect(links.nth(index)).toHaveAttribute(
-      "href",
-      url(pageUrl(option.form, lang)) + (option.intent ? `?intent=${option.intent}` : ""),
-    );
+    await expect(links.nth(index)).toHaveAttribute("href", url(pageUrl(option.form, lang)));
     await expect(links.nth(index).locator("svg")).toHaveCount(1);
   }
 };
@@ -53,21 +50,12 @@ for (const lang of languages) {
   });
 
   for (const option of site.contactOptions) {
-    // The intent the form starts with: a hidden field (estimation) holds it, empty without one;
-    // radios (property alert) have it picked, or none; the other forms have no intent
-    const startingIntents =
-      {
-        estimation: [option.intent ?? ""],
-        propertyAlert: option.intent ? [option.intent] : [],
-      }[option.form] ?? [];
+    // No intent to start with: the estimation's hidden field is empty, no property-alert radio is picked
+    const startingIntents = option.form === "estimation" ? [""] : [];
 
     test(`popup (${lang}): ${option.id} closes the popup and opens its form`, async ({ page }) => {
       const popup = await openContactPopup(page, lang);
-      await popup
-        .locator(
-          `a[data-dialog="dialog-${option.form}"]${option.intent ? `[data-intent="${option.intent}"]` : ":not([data-intent])"}`,
-        )
-        .click();
+      await popup.locator(`a[data-dialog="dialog-${option.form}"]`).click();
       await expect(popup).toHaveJSProperty("open", false);
       const dialog = page.locator(`#dialog-${option.form}`);
       await expect(dialog).toHaveJSProperty("open", true);
@@ -83,16 +71,8 @@ for (const lang of languages) {
 
     test(`Contact page (${lang}): ${option.id} goes to the form page`, async ({ page }) => {
       await page.goto(site.pages.contact[lang].slice(1));
-      await page
-        .locator(
-          `main a[href="${url(pageUrl(option.form, lang)) + (option.intent ? `?intent=${option.intent}` : "")}"]`,
-        )
-        .click();
-      await expect(page).toHaveURL(
-        new RegExp(
-          `${url(pageUrl(option.form, lang))}${option.intent ? `\\?intent=${option.intent}` : ""}$`,
-        ),
-      );
+      await page.locator(`main a[href="${url(pageUrl(option.form, lang))}"]`).click();
+      await expect(page).toHaveURL(new RegExp(`${url(pageUrl(option.form, lang))}$`));
     });
   }
 }

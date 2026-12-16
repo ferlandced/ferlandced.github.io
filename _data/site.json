@@ -49,9 +49,7 @@
   "contactOptions": [
     { "id": "write", "icon": "square-pen", "form": "writeMe" },
     { "id": "estimate", "icon": "house", "form": "estimation" },
-    { "id": "alert", "icon": "bell", "form": "propertyAlert" },
-    { "id": "findRental", "icon": "key-round", "form": "propertyAlert", "intent": "location" },
-    { "id": "postRental", "icon": "house-plus", "form": "estimation", "intent": "location" }
+    { "id": "alert", "icon": "bell", "form": "propertyAlert" }
   ],
   "themeColor": {
     "home": "#232323",

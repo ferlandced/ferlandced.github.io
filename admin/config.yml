@@ -113,8 +113,6 @@ collections:
               - { name: write, label: "Option : écrire", widget: object, collapsed: false, fields: [{ name: fr, label: "Français", widget: string }, { name: en, label: "English", widget: string }] }
               - { name: estimate, label: "Option : estimation", widget: object, collapsed: false, fields: [{ name: fr, label: "Français", widget: string }, { name: en, label: "English", widget: string }] }
               - { name: alert, label: "Option : alerte immobilière", widget: object, collapsed: false, fields: [{ name: fr, label: "Français", widget: string }, { name: en, label: "English", widget: string }] }
-              - { name: findRental, label: "Option : trouver un logement", widget: object, collapsed: false, fields: [{ name: fr, label: "Français", widget: string }, { name: en, label: "English", widget: string }] }
-              - { name: postRental, label: "Option : mettre en location", widget: object, collapsed: false, fields: [{ name: fr, label: "Français", widget: string }, { name: en, label: "English", widget: string }] }
       - name: properties
         label: "Propriétés"
         file: content/pages/properties.json

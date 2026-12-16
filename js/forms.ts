@@ -11,14 +11,6 @@
     element instanceof HTMLSelectElement ||
     element instanceof HTMLTextAreaElement;
 
-  const intentOf = (event: Event): string | undefined => {
-    const detail: unknown = event instanceof CustomEvent ? event.detail : undefined;
-    if (typeof detail === "object" && detail !== null && "intent" in detail) {
-      return typeof detail.intent === "string" ? detail.intent : undefined;
-    }
-    return undefined;
-  };
-
   const isSuccessResponse = (json: unknown) =>
     typeof json === "object" && json !== null && "success" in json && json.success === true;
 
@@ -253,9 +245,8 @@
       element.setSelectionRange(caret, caret);
     };
 
-    // Intent (e.g. rental): ?intent=<name> on the page URL, or "wizard:open" with { intent } from the home page
-    // dialog (js/site.ts). The intent is either a hidden field or a visible choice (radio buttons, e.g. buy or
-    // rent in the property alert). A hidden field is set only when the subject has data-subject-<name>; a radio
+    // Intent (e.g. rental): ?intent=<name> on the page URL; opening the form from a dialog link clears it.
+    // The intent is either a hidden field or a visible choice (radio buttons, e.g. buy or rent in the property alert). A hidden field is set only when the subject has data-subject-<name>; a radio
     // is checked only when one has that value, and keeps the visitor's choice otherwise.
     // The subject becomes data-subject-<intent> when there is one, the default subject otherwise.
     // The wording that depends on the intent follows the checked radio in CSS (css/forms.css), JS or not.
@@ -311,11 +302,11 @@
     });
 
     // Opened from a link. A sent form starts over; one being filled in, sending or failed is kept as is.
-    form.addEventListener("wizard:open", (event) => {
+    form.addEventListener("wizard:open", () => {
       if (!success.hidden) {
         form.reset();
       }
-      setIntent(intentOf(event));
+      setIntent(undefined);
     });
 
     form.addEventListener("input", (event) => {

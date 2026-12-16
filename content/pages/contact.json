@@ -33,14 +33,6 @@
     "alert": {
       "fr": "Créer une alerte immobilière",
       "en": "Set up a property alert"
-    },
-    "findRental": {
-      "fr": "Trouver un logement à louer",
-      "en": "Find a rental"
-    },
-    "postRental": {
-      "fr": "Mettre ma propriété en location",
-      "en": "Post a rental"
     }
   }
 }
