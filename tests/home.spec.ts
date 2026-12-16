@@ -205,7 +205,7 @@ for (const lang of languages) {
       await expect(heading).toHaveClass(/visually-hidden/);
     });
 
-    test("two services: looking (buy or rent) and selling, each linking to its information pages", async ({
+    test("two services: looking and selling, each linking to its information pages", async ({
       page,
     }) => {
       const services = copyFor(lang).home.services;
@@ -213,7 +213,6 @@ for (const lang of languages) {
       const expected = {
         search: [
           ["buy", services.search.buyLink],
-          ["rent", services.search.rentLink],
         ],
         sell: [["sell", services.sell.sellLink]],
       } as const;

@@ -29,10 +29,6 @@
       "fr": "/fr/vendre/",
       "en": "/en/sell/"
     },
-    "rent": {
-      "fr": "/fr/louer/",
-      "en": "/en/rent/"
-    },
     "privacy": {
       "fr": "/fr/confidentialite/",
       "en": "/en/privacy/"
@@ -78,7 +74,6 @@
     "about",
     "buy",
     "sell",
-    "rent",
     "privacy",
     "terms"
   ]

@@ -71,7 +71,6 @@ collections:
                   - { name: title, label: "Titre", widget: object, collapsed: false, fields: [{ name: fr, label: "Français", widget: string }, { name: en, label: "English", widget: string }] }
                   - { name: text, label: "Texte", widget: object, collapsed: false, fields: [{ name: fr, label: "Français", widget: text }, { name: en, label: "English", widget: text }] }
                   - { name: buyLink, label: "Lien vers la page Acheter", widget: object, collapsed: false, fields: [{ name: fr, label: "Français", widget: string }, { name: en, label: "English", widget: string }] }
-                  - { name: rentLink, label: "Lien vers la page Louer", widget: object, collapsed: false, fields: [{ name: fr, label: "Français", widget: string }, { name: en, label: "English", widget: string }] }
                   - { name: button, label: "Bouton : ouvre l'alerte immobilière (le formulaire demande achat ou location)", widget: object, collapsed: false, fields: [{ name: fr, label: "Français", widget: string }, { name: en, label: "English", widget: string }] }
               - name: sell
                 label: "Vendre"
@@ -182,14 +181,6 @@ collections:
               - { name: text, label: "Phrase au-dessus du bouton", widget: object, collapsed: false, fields: [{ name: fr, label: "Français", widget: string }, { name: en, label: "English", widget: string }] }
               - { name: label, label: "Texte du bouton", widget: object, collapsed: false, fields: [{ name: fr, label: "Français", widget: string }, { name: en, label: "English", widget: string }] }
               - { name: page, label: "Page ouverte par le bouton", widget: select, options: [{ label: "Écrivez-moi", value: writeMe }, { label: "Évaluation gratuite", value: estimation }, { label: "Alerte immobilière", value: propertyAlert }, { label: "Contact", value: contact }] }
-      - name: rent
-        label: "Louer"
-        file: content/pages/rent.json
-        format: json
-        fields:
-          - { name: title, label: "Titre de la page", widget: object, collapsed: false, fields: [{ name: fr, label: "Français", widget: string }, { name: en, label: "English", widget: string }] }
-          - { name: description, label: "Description pour les moteurs de recherche (une phrase)", widget: object, collapsed: false, fields: [{ name: fr, label: "Français", widget: text }, { name: en, label: "English", widget: text }] }
-          - { name: body, label: "Texte de la page", widget: object, collapsed: false, fields: [{ name: fr, label: "Français", widget: markdown }, { name: en, label: "English", widget: markdown }] }
       - name: privacy
         label: "Politique de confidentialité"
         file: content/pages/privacy.json
