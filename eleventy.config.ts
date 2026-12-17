@@ -147,7 +147,8 @@ export default function (eleventyConfig: UserConfig) {
     templateFormats: ["njk", "md"],
     markdownTemplateEngine: "njk",
     htmlTemplateEngine: "njk",
-    pathPrefix: "/ced/",
+    // The deploy sets it from GitHub Pages: "/ced/" for the project site, "/" for a user site at the root.
+    pathPrefix: process.env.PATH_PREFIX ?? "/ced/",
     dir: { input: ".", includes: "_includes", output: "_site" },
   };
 }

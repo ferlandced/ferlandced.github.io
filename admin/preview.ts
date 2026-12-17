@@ -1,6 +1,6 @@
-// Preview uses the site's real stylesheet (served under the /ced/ base path).
-CMS.registerPreviewStyle("/ced/css/tokens.css");
-CMS.registerPreviewStyle("/ced/css/site.css");
+// Preview uses the site's real stylesheet, relative to /admin/ so it works under any base path.
+CMS.registerPreviewStyle("../css/tokens.css");
+CMS.registerPreviewStyle("../css/site.css");
 
 const textOf = (value: unknown) =>
   typeof value === "string" || typeof value === "number" ? String(value) : "";
