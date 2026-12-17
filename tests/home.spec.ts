@@ -211,9 +211,7 @@ for (const lang of languages) {
       const services = copyFor(lang).home.services;
       await expect(page.locator(".service")).toHaveCount(2);
       const expected = {
-        search: [
-          ["buy", services.search.buyLink],
-        ],
+        search: [["buy", services.search.buyLink]],
         sell: [["sell", services.sell.sellLink]],
       } as const;
       for (const [id, links] of Object.entries(expected)) {
@@ -268,9 +266,12 @@ for (const lang of languages) {
       } else {
         await expect(card.locator(".card__meta")).toHaveCount(0);
       }
-      await expect(card.locator(".card__price")).toContainText(
-        item.display_price[lang].replace(/\s*\$/, "").trim(),
-      );
+      // fr-CA: a space before the dollar sign, wherever the sign sits (e.g. "674 000 $ +TPS/TVQ")
+      const price = {
+        fr: item.display_price.fr.replace(/\s*\$/, " $"),
+        en: item.display_price.en,
+      }[lang];
+      await expect(card.locator(".card__price")).toContainText(price);
       if (item.photos[0]) {
         await expect(card.locator("img.card__img")).toHaveAttribute(
           "src",
